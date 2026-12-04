@@ -18,6 +18,7 @@ context('home/catalogue page smoke tests', () => {
 
   it('should take me to the reports page when clicking the reports card', () => {
     cy.visit('/')
+    cy.get('#sign-in-other').click()
     const page = Page.verifyOnPage(AuthSignInPage)
     page.usernameInput().type(Cypress.env('USERNAME'))
     page.passwordInput().type(Cypress.env('PASSWORD'))
