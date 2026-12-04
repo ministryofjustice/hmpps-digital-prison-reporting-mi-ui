@@ -6,6 +6,7 @@ import RequestPage from '../../common/pages/requestPage'
 context('home/catalogue page smoke tests', () => {
   it('should show the reports list', () => {
     cy.visit('/')
+    cy.get('#sign-in-other').click()
     const page = Page.verifyOnPage(AuthSignInPage)
     page.usernameInput().type(Cypress.env('USERNAME'))
     page.passwordInput().type(Cypress.env('PASSWORD'))
