@@ -1,16 +1,16 @@
 /* eslint no-param-reassign: 0 */
 
+import { components } from '@ministryofjustice/hmpps-digital-prison-reporting-frontend/api'
 import {
-  setup,
-  defaultClient,
-  TelemetryClient,
-  DistributedTracingModes,
   Contracts,
+  defaultClient,
+  DistributedTracingModes,
   getCorrelationContext,
+  setup,
+  TelemetryClient,
 } from 'applicationinsights'
 import { EnvelopeTelemetry } from 'applicationinsights/out/Declarations/Contracts'
-import { components } from '@ministryofjustice/hmpps-digital-prison-reporting-frontend/api'
-import { RequestHandler, Request, Response } from 'express'
+import { Request, RequestHandler, Response } from 'express'
 import { v4 } from 'uuid'
 import applicationVersion from '../applicationVersion'
 import Dict = NodeJS.Dict
@@ -33,7 +33,7 @@ export type ContextObject = {
 }
 
 type CustomData = {
-  uuid: string
+  userUuid: string
   activeCaseLoadId: string
   product?: string
   reportName?: string
@@ -46,7 +46,8 @@ const getCustomData = (
   locals: Response['locals'],
 ): CustomData | object => {
   if (locals.user) {
-    const { activeCaseLoadId, uuid } = locals.user
+    const { activeCaseLoadId } = locals.user
+    const { id } = locals.dprUser
     const selectedPage = query ? query.selectedPage : null
     const { tableId } = params
     const executionId = params.executionId ?? body?.executionId
@@ -86,8 +87,8 @@ const getCustomData = (
     }
 
     return {
-      uuid,
       activeCaseLoadId,
+      userUuid: id,
       product: reportName,
       reportName: variantName,
       page: selectedPage ? Number(selectedPage) : '',
@@ -143,13 +144,13 @@ export function appInsightsMiddleware(): RequestHandler {
 function addUserDataToRequests(envelope: EnvelopeTelemetry, contextObjects: Record<string, unknown> | undefined) {
   const isRequest = envelope.data.baseType === Contracts.TelemetryTypeString.Request
   if (isRequest) {
-    const { uuid, activeCaseLoad } =
+    const { userUuid, activeCaseLoad } =
       (contextObjects?.['http.ServerRequest'] as Request | undefined)?.res?.locals?.user || {}
-    if (uuid) {
+    if (userUuid) {
       const properties = envelope.data.baseData?.properties
       envelope.data.baseData ??= {}
       envelope.data.baseData.properties = {
-        uuid,
+        userUuid,
         activeCaseLoadId: activeCaseLoad?.caseLoadId,
         ...properties,
       }
@@ -164,21 +165,21 @@ const addQueryDataToRequests = (
 ) => {
   const customProperties = contextObjects?.correlationContext?.customProperties
   const operationNameOverride = customProperties?.getProperty('operationName')
-  const uuidOverride = customProperties?.getProperty('uuid')
+  const userUuidOverride = customProperties?.getProperty('userUuid')
   const activeCaseLoadIdOverride = customProperties?.getProperty('activeCaseLoadId')
   const productOverride = customProperties?.getProperty('product')
   const reportNameOverride = customProperties?.getProperty('reportName')
   const pageOverride = customProperties?.getProperty('page')
   if (operationNameOverride && tags) {
     tags['ai.operation.name'] = operationNameOverride
-    tags['ai.operation.uuid'] = uuidOverride
+    tags['ai.operation.userUuid'] = userUuidOverride
     tags['ai.operation.activecaseloadid'] = activeCaseLoadIdOverride
     tags['ai.operation.product'] = productOverride
     tags['ai.operation.report_name'] = reportNameOverride
     tags['ai.operation.page'] = pageOverride
     if (data?.baseData) {
       data.baseData.properties.name = operationNameOverride
-      data.baseData.properties.uuid = uuidOverride
+      data.baseData.properties.userUuid = userUuidOverride
       data.baseData.properties.activeCaseloadId = activeCaseLoadIdOverride
       data.baseData.properties.product = productOverride
       data.baseData.properties.report_name = reportNameOverride
