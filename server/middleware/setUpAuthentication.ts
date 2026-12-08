@@ -2,7 +2,6 @@ import type { Router } from 'express'
 import express from 'express'
 import passport from 'passport'
 import flash from 'connect-flash'
-import * as Sentry from '@sentry/node'
 import config from '../config'
 import auth from '../authentication/auth'
 
