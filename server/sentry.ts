@@ -8,5 +8,18 @@ if (config.sentry.dsn) {
     environment: config.environmentName,
     tracesSampleRate: config.sentry.tracesSampleRate,
     integrations: [Sentry.httpIntegration({ spans: false })],
+    dataCollection: {
+      cookies: false,
+      userInfo: false,
+      urlQueryParams: { deny: ['user', 'username'] },
+      httpBodies: [],
+      httpHeaders: {
+        request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+        response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      },
+      databaseQueryData: false,
+      genAI: { inputs: false, outputs: false },
+      graphQL: { document: false, variables: false },
+    },
   })
 }

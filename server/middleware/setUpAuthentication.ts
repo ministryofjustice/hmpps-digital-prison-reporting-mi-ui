@@ -49,7 +49,6 @@ export default function setUpAuth(layoutPath: string): Router {
   })
 
   router.use((req, res, next) => {
-    if (req.isAuthenticated()) Sentry.setUser({ username: req.user.username })
     res.locals.user = req.user
     next()
   })
