@@ -42,7 +42,7 @@ export default function setUpAuth(layoutPath: string): Router {
         return req.session.destroy(() => res.redirect(authSignOutUrl))
       })
     } else res.redirect(authSignOutUrl)
-    Sentry.setUser(null);
+    Sentry.setUser(null)
   })
 
   router.use('/account-details', (req, res) => {
