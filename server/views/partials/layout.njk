@@ -53,6 +53,9 @@
           tracesSampleRate: {{ sentry.tracesSampleRate }},
           replaysSessionSampleRate: {{ sentry.replaySampleRate }},
           replaysOnErrorSampleRate: {{ sentry.replayOnErrorSampleRate }},
+          initialScope: {
+            user: { username: "{{ user.username }}" },
+          },
         });
       };
     </script>

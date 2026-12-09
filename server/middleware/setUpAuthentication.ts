@@ -2,6 +2,7 @@ import type { Router } from 'express'
 import express from 'express'
 import passport from 'passport'
 import flash from 'connect-flash'
+import * as Sentry from '@sentry/node'
 import config from '../config'
 import auth from '../authentication/auth'
 
@@ -41,6 +42,7 @@ export default function setUpAuth(layoutPath: string): Router {
         return req.session.destroy(() => res.redirect(authSignOutUrl))
       })
     } else res.redirect(authSignOutUrl)
+    Sentry.setUser(null);
   })
 
   router.use('/account-details', (req, res) => {
@@ -48,6 +50,7 @@ export default function setUpAuth(layoutPath: string): Router {
   })
 
   router.use((req, res, next) => {
+    if (req.isAuthenticated()) Sentry.setUser({ username: req.user.username })
     res.locals.user = req.user
     next()
   })
