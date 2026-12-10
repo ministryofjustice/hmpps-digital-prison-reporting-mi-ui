@@ -11,8 +11,8 @@ if (config.sentry.dsn) {
     dataCollection: {
       cookies: false,
       userInfo: false,
-      urlQueryParams: { deny: ['user', 'username'] },
-      httpBodies: [],
+      urlQueryParams: { deny: ['user', 'username', 'email', 'password', 'token', 'access_token', 'refresh_token'] },
+      httpBodies: ['incomingRequest', 'outgoingRequest', 'incomingResponse', 'outgoingResponse'],
       httpHeaders: {
         request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
         response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
