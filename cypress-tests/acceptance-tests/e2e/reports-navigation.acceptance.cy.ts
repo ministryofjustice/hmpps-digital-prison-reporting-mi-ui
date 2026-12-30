@@ -5,6 +5,7 @@ import Page from '../../common/pages/page'
 context('report navigation smoke tests', () => {
   it('should have a breadcrumb on the list page back to the home page', () => {
     cy.visit('/')
+    cy.get('#sign-in-other').click()
     const page = Page.verifyOnPage(AuthSignInPage)
     page.usernameInput().type(Cypress.env('USERNAME'))
     page.passwordInput().type(Cypress.env('PASSWORD'))

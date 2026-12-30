@@ -4,6 +4,7 @@ import Page from '../../common/pages/page'
 const authErrorMessage = 'Sorry, there is a problem with authenticating your request.'
 
 const signIn = (username: string, password: string) => {
+  cy.get('#sign-in-other').click()
   const page = Page.verifyOnPage(AuthSignInPage)
   page.usernameInput().type(username)
   page.passwordInput().type(password)

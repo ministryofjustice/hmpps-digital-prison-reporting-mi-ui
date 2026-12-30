@@ -1,0 +1,13 @@
+name: Bump version
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bump:
+    uses: ministryofjustice/hmpps-reporting-workflows/.github/workflows/bump_version.yml@v1
+    secrets: inherit
+    with:
+      stack: node
+      node-version: '24'
+      create-lib-tag: false

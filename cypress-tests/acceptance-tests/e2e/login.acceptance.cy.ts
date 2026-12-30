@@ -4,6 +4,7 @@ import Page from '../../common/pages/page'
 context('login smoke tests', () => {
   it('Should cause an error message to be displayed signing in with invalid credentials', () => {
     cy.visit(`/`)
+    cy.get('#sign-in-other').click()
     const page = Page.verifyOnPage(AuthSignInPage)
     page.usernameInput().type('Invalid user')
     page.passwordInput().type('Invalid password')
