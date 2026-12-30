@@ -1,15 +1,15 @@
 import IndexPage from '../../common/pages'
-import AuthSignInPage from '../../common/pages/authSignIn'
 import Page from '../../common/pages/page'
+import { signIn } from '../cypressUtils'
 
 context('report navigation smoke tests', () => {
   it('should have a breadcrumb on the list page back to the home page', () => {
     cy.visit('/')
-    cy.get('#sign-in-other').click()
-    const page = Page.verifyOnPage(AuthSignInPage)
-    page.usernameInput().type(Cypress.env('USERNAME'))
-    page.passwordInput().type(Cypress.env('PASSWORD'))
-    page.signInButton().click()
+
+    cy.env(['USERNAME', 'PASSWORD']).then(({ USERNAME, PASSWORD }) => {
+      signIn(USERNAME, PASSWORD)
+    })
+
     cy.visit('/')
 
     const indexPage = Page.verifyOnPage(IndexPage)

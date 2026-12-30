@@ -59,7 +59,7 @@ context('Passes a11y checks', () => {
         },
       ],
     })
-    cy.checkA11y(null, null, terminalLog)
+    cy.checkA11y(undefined, undefined, terminalLog)
   })
 
   it('Report request', () => {
@@ -76,6 +76,6 @@ context('Passes a11y checks', () => {
         },
       ],
     })
-    cy.checkA11y(null, null, terminalLog)
+    cy.checkA11y(undefined, undefined, terminalLog)
   })
 })

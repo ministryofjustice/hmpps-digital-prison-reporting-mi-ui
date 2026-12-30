@@ -2,7 +2,7 @@ import Page, { PageElement } from './page'
 
 export default class IndexPage extends Page {
   constructor() {
-    const isProbation = Cypress.config('baseUrl') === Cypress.env('probationBaseUrl')
+    const isProbation = Cypress.config('baseUrl') === Cypress.expose('probationBaseUrl')
     super(isProbation ? 'Digital Probation Reporting' : 'Digital Prison Reporting')
   }
 

@@ -2,6 +2,7 @@ const { defineConfig } = require('cypress')
 const createBundler = require('@bahmutov/cypress-esbuild-preprocessor')
 
 module.exports = defineConfig({
+  defaultBrowser: 'chrome',
   chromeWebSecurity: false,
   fixturesFolder: 'cypress-tests/acceptance-tests/fixtures',
   screenshotsFolder: 'cypress-tests/acceptance-tests/screenshots',
@@ -10,6 +11,7 @@ module.exports = defineConfig({
     configFile: 'reporter-config.json',
   },
   taskTimeout: 60000,
+  testTimeout: 60000,
   video: true,
   e2e: {
     specPattern: '**/*.acceptance.cy.ts',
@@ -26,6 +28,8 @@ module.exports = defineConfig({
     PASSWORD: 'Populated from CYPRESS_PASSWORD env var',
     PROBATION_USERNAME: 'Populated from CYPRESS_PROBATION_USERNAME env var',
     PROBATION_PASSWORD: 'Populated from CYPRESS_PROBATION_PASSWORD env var',
+  },
+  expose: {
     SIGN_IN_URL: 'sign-in-dev.hmpps.service.justice.gov.uk',
     API_BASE_URL: 'https://digital-prison-reporting-mi-dev.hmpps.service.justice.gov.uk',
     PROBATION_BASE_URL: 'https://hmpps-probation-mi-ui-dev.hmpps.service.justice.gov.uk/',

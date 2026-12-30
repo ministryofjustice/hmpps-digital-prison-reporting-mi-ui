@@ -1,12 +1,12 @@
-import Page from '../../common/pages/page'
 import IndexPage from '../../common/pages'
+import Page from '../../common/pages/page'
 
 const authErrorMessage = 'Sorry, there is a problem with authenticating your request.'
 
 context('Auth source validation', () => {
   describe('Prisons app (requires NOMIS)', () => {
     beforeEach(() => {
-      Cypress.config('baseUrl', Cypress.env('prisonBaseUrl') as string)
+      Cypress.config('baseUrl', Cypress.expose('prisonBaseUrl'))
       cy.task('reset')
       cy.task('stubDefinitions')
       cy.task('stubDefinition')
@@ -15,7 +15,7 @@ context('Auth source validation', () => {
     })
 
     afterEach(() => {
-      Cypress.config('baseUrl', Cypress.env('prisonBaseUrl') as string)
+      Cypress.config('baseUrl', Cypress.expose('prisonBaseUrl'))
     })
 
     it('allows a NOMIS user', () => {
@@ -36,7 +36,7 @@ context('Auth source validation', () => {
 
   describe('Probation app (requires DELIUS)', () => {
     beforeEach(() => {
-      Cypress.config('baseUrl', Cypress.env('probationBaseUrl') as string)
+      Cypress.config('baseUrl', Cypress.expose('probationBaseUrl'))
       cy.task('reset')
       cy.task('stubDefinitions')
       cy.task('stubDefinition')
@@ -45,7 +45,7 @@ context('Auth source validation', () => {
     })
 
     afterEach(() => {
-      Cypress.config('baseUrl', Cypress.env('prisonBaseUrl') as string)
+      Cypress.config('baseUrl', Cypress.expose('prisonBaseUrl'))
     })
 
     it('allows a DELIUS user', () => {

@@ -1,16 +1,16 @@
 import IndexPage from '../../common/pages'
-import AuthSignInPage from '../../common/pages/authSignIn'
 import Page from '../../common/pages/page'
 import RequestPage from '../../common/pages/requestPage'
+import { signIn } from '../cypressUtils'
 
 context('home/catalogue page smoke tests', () => {
   it('should show the reports list', () => {
     cy.visit('/')
-    cy.get('#sign-in-other').click()
-    const page = Page.verifyOnPage(AuthSignInPage)
-    page.usernameInput().type(Cypress.env('USERNAME'))
-    page.passwordInput().type(Cypress.env('PASSWORD'))
-    page.signInButton().click()
+
+    cy.env(['USERNAME', 'PASSWORD']).then(({ USERNAME, PASSWORD }) => {
+      signIn(USERNAME, PASSWORD)
+    })
+
     cy.visit('/')
     const indexPage = Page.verifyOnPage(IndexPage)
     indexPage.reportTable().contains('Test Report')
@@ -18,11 +18,11 @@ context('home/catalogue page smoke tests', () => {
 
   it('should take me to the reports page when clicking the reports card', () => {
     cy.visit('/')
-    cy.get('#sign-in-other').click()
-    const page = Page.verifyOnPage(AuthSignInPage)
-    page.usernameInput().type(Cypress.env('USERNAME'))
-    page.passwordInput().type(Cypress.env('PASSWORD'))
-    page.signInButton().click()
+
+    cy.env(['USERNAME', 'PASSWORD']).then(({ USERNAME, PASSWORD }) => {
+      signIn(USERNAME, PASSWORD)
+    })
+
     cy.visit('/')
     const verifyPage = Page.verifyOnPage(IndexPage)
     verifyPage.reportLinks().first().click()

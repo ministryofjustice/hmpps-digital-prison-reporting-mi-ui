@@ -8,12 +8,12 @@
  * Covered by the full integration suite: npm run int-test (or int-test:ui)
  */
 
-import Page from '../../common/pages/page'
 import IndexPage from '../../common/pages'
+import Page from '../../common/pages/page'
 
 context('Probation deployment — PDS header', () => {
   beforeEach(() => {
-    Cypress.config('baseUrl', Cypress.env('probationBaseUrl') as string)
+    Cypress.config('baseUrl', Cypress.expose('probationBaseUrl'))
     cy.task('reset')
     cy.task('stubSignIn', 'delius')
     cy.task('stubAuthUser', { authSource: 'delius' })
@@ -25,7 +25,7 @@ context('Probation deployment — PDS header', () => {
   })
 
   afterEach(() => {
-    Cypress.config('baseUrl', Cypress.env('prisonBaseUrl') as string)
+    Cypress.config('baseUrl', Cypress.expose('prisonBaseUrl'))
   })
 
   it('shows the PDS header injected from the probation component API', () => {
