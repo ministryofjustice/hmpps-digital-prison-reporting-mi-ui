@@ -127,7 +127,7 @@
     "@golevelup/ts-jest": "^3.0.0",
     "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "1.0.3",
-    "@ministryofjustice/hmpps-npm-script-allowlist": "0.0.6",
+    "@ministryofjustice/hmpps-npm-script-allowlist": "0.2.0",
     "@ministryofjustice/hmpps-precommit-hooks": "3.0.2",
     "@tsconfig/node24": "24.0.5",
     "@types/bunyan": "^1.8.11",
