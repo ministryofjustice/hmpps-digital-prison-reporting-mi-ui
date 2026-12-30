@@ -152,7 +152,7 @@
     "@types/querystringify": "^2.0.2",
     "@types/superagent": "^8.1.11",
     "@types/supertest": "^7.2.1",
-    "audit-ci": "^7.1.0",
+    "audit-ci": "^8.1.1",
     "axe-core": "^4.14.1",
     "chokidar": "^3.6.0",
     "concurrently": "^10.1.0",
