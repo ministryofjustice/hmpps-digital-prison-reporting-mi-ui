@@ -23,7 +23,7 @@
     "test:ci": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest --runInBand",
     "security_audit": "npx audit-ci --config audit-ci.json",
     "int-test": "cypress run",
-    "int-test-ui": "cypress open --e2e --browser electron",
+    "int-test-ui": "cypress open --e2e",
     "clean": "rm -rf dist build node_modules stylesheets",
     "acceptance-test": "cypress run --config-file cypress-tests/acceptance-tests/cypress.config.js",
     "acceptance-test-ui": "cypress open --config-file cypress-tests/acceptance-tests/cypress.config.js",
@@ -157,8 +157,8 @@
     "chokidar": "^3.6.0",
     "concurrently": "^10.1.0",
     "cookie-session": "^2.1.1",
-    "cypress": "^15.21.1",
-    "cypress-axe": "^1.6.0",
+    "cypress": "16.6.0",
+    "cypress-axe": "^1.7.0",
     "dotenv": "^18.0.10",
     "esbuild": "^0.28.2",
     "esbuild-plugin-clean": "^1.0.1",
@@ -182,6 +182,9 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
+    "cypress-axe": {
+      "cypress": "$cypress"
+    },
     "semver": "^7.5.3",
     "optionator": "^0.9.3",
     "tough-cookie": "^4.1.3",
