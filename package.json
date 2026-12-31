@@ -176,7 +176,7 @@
     "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.3",
     "prettier-plugin-jinja-template": "^2.2.0",
-    "sass": "^1.104.1",
+    "sass": "^2.3.0",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.16",
     "typescript": "^5.9.3"
