@@ -110,7 +110,7 @@
     "express-session": "^1.19.0",
     "glob": "^15.0.16",
     "govuk-frontend": "6.6.0",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "http-errors": "^2.0.1",
     "jwt-decode": "^4.0.0",
     "nocache": "^4.0.0",
